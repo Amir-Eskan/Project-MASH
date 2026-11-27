@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style> 
+.hed{
+    width: 100%;
+    position: relative;
+    border-radius: 10px;
+    img{
+        width:100%;
+          border-radius: 10px;
+        object-fit: contain;
+    }
+}
+
+.text-hed{
+    position: absolute;
+    top: 5%;
+left: 35%;
+b{
+    color: #2B2B2B;
+    font-size: 23px;
+
+}
+h1{
+
+    font-size: 50px;
+}
+}
+
+.kool{
+    width: 450px;
+    margin: 100px auto;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+height: 390px;
+border-radius: 8px;
+position: absolute;
+top: 20%;
+left: 35%;
+
+    .inp{
+
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+input{
+    padding:25px 20px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid white;
+    margin-top: 20px;
+    font-size: 20px;
+    direction:rtl;
+}
+
+    }
+    .span{
+z-index: 999;
+    position: absolute;
+    left: 65%;
+    top:7%;
+    span{
+        font-size: 15px;
+        color: #2B2B2B;
+    }
+  
+}
+    .one{
+        display: flex;
+        align-items: center;
+justify-content: center;
+
+     gap: 15px;
+     margin-top: 10px;
+     button{
+     width: 80px;
+     height: 45px;
+        padding: 15px 35px;
+        border: 1px solid white;
+        border-radius: 8px;
+        font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .6s ease;
+    color: #343A46;
+     }
+    }
+}
+ .kool button:hover{
+        background: linear-gradient(135deg, #FFE9A8, #E5AD36);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 160, 23, 0.25);
+    
+ }
+
+
+</style>
+</head>
+<body>
+
+    <div class="hed">
+        <img src="./mashin+/148d24ac-4339-44fa-8a63-2d491a081b74.png" alt="">
+    </div>
+    <div class="text-hed">
+
+
+<h1>Modern Calculator <span style="color: #D4A017;"><i class="fa-solid fa-calculator"></i></span></h1>
+<b style="color: #B68A35;">Smart • Fast • Easy</b>
+    </div>
+    <div class="kool">
+        <div class="span">
+        <span></span>
+        </div>
+        <div class="inp">
+            <input type="text" required>
+        </div>
+
+<div class="one">
+    <button style="background: linear-gradient(135deg, #FFD76A, #D99A24);
+color: #111;" onclick="del()">AC</button>
+     <button  onclick="_op('×')">×</button>
+      <button onclick="_op('÷')">÷</button>
+       <button>⌫</button>
+</div>
+
+<div class="one">
+     <button onclick="number(this)">7</button>
+     <button onclick="number(this)">8</button>
+      <button onclick="number(this)">9</button>
+       <button onclick="_op('%')">%</button>
+</div>
+
+<div class="one">
+     <button onclick="number(this)">4</button>
+     <button onclick="number(this)">5</button>
+      <button onclick="number(this)">6</button>
+       <button onclick="_op('-')">-</button>
+</div>
+
+
+
+
+<div class="one">
+     <button onclick="number(this)">1</button>
+     <button onclick="number(this)">2</button>
+      <button onclick="number(this)">3</button>
+       <button onclick="_op('+')">+</button>
+</div>
+
+<div class="one">
+    <button onclick="number(this)">0</button>
+    <button onclick="number(this)">00</button>
+      <button onclick="number(this)">.</button>
+       <button style="background: linear-gradient(135deg, #FFD76A, #D99A24);
+color: #111;" onclick="sum()">=</button>
+</div>
+
+    </div>
+</body>
+<script>
+    let num1=0
+    let num2=0
+    let opr=''
+    let flag=true
+    let history = ''
+    const span=document.querySelector('.span')
+    const inp=document.querySelector('input')
+  function number(s){
+   inp.value+=s.innerText
+ history+=s.innerText
+
+  }
+
+
+  function _op(op){
+    if(flag){
+num1=Number(inp.value)
+opr=op
+history+=op
+flag=false
+    }else{
+temp(op)
+history+=op
+    }
+    inp.value=null
+  }
+
+
+
+
+  function sum(){
+temp(opr)
+  inp.value=num1
+  flag=true
+  opr=''
+  
+span.innerText =history+ '=' + num1
+  }
+
+
+
+
+
+
+
+
+  function temp(op){
+    num2=Number(inp.value)
+switch(op){
+    case '+':num1 += num2;break;
+     case '-':num1 -= num2;break ;
+      case '×':num1 *= num2;break ;
+       case '÷':num1 /= num2;break ;
+
+}
+
+num2=''
+opr=op
+  }
+
+
+
+
+
+function del(){
+    inp.value=''
+    num1=''
+    num2=''
+    opr=''
+    flag=true
+    span.innerText=''
+    history=''
+}
+
+
+
+
+</script>
+</html>
